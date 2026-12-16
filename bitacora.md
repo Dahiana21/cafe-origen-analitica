@@ -282,3 +282,52 @@ Complejidad temporal: O(n)
 Complejidad espacial: O(n)
 Justificacion: Realiza dos recorridos de las ventas y utiliza un Map para almacenar la cantidad de compras por cliente
 
+VENTANA DESLIZANTE
+Funcion: Mejor semana por fuerza bruta
+se utilizaron dos bloque for para sumar cada bloque de 7 dias consecutivos.
+
+Complejidad temporal: O(n x k)
+Complejidad espacial: O(1)
+Caso borde: si k supera la cantidad de dias o es menos a cero devuelve null.
+
+Dibujo
+Ventana 1: dias 1 al 7
+[320,410,280,390,510,620,700]
+Total: 3230
+
+Ventana 2: dias 2 al 8
+[410,280,390,510,620,700,300]
+sale 320 de la posicion 0 y entra 300 que estaba en la 8
+total: 3210
+
+Ventana 3: dias 3 al 9
+[280,390,510,620,700,300,290]
+sale 410 y entra 290
+total: 3090
+
+Traza de los punteros para $100.000
+izquierda el producto mas barato y derecha el mas caro
+
+vuelta    Izquierda      Derecha       Suma       Direccion
+1         18.000         120.000       138.000    Derecha --
+2         18.000         95.000        113.000    Derecha --
+3         18.000         79.000        97.000     Mejor par, izquierda++
+4         26.000         79.000        105.000    Derecha --
+5         26.000         45.000        71.000     Izquierda ++
+6         35.000         45.000        80.000     Izquierda ++
+7         42.000         45.000        87.000     Izquierda ++
+
+Tabla de complejidades
+
+Función: mejorSemanaBruta(dias, k), tiempo: O(n x k), Espacio: O(1),
+utiliza dos ciclos for: uno recorre las ventanas y el otro suma sus k elementos.
+
+Funcion: mejorSemana(dias, k), tiempo: O(n), espacio: O(1),
+Recorre los primeros k dias y despues desliza la ventana con un solo recorrido.
+
+Funcion: parMasCercano(precios, presupuesto), tiempo: O(n log n), espacio:O(n), primero copia y ordena los precios y despues utiliza dos punteros que recorren el arreglo.
+
+Conclusion: mejorSemanaBruta utiliza ciclos anidados para calcular las sumas, mejorSemana optimiza el proceso usando la ventana deslizante y evita sumar nuevamente todos los elementos.
+
+ParMasCercano utiliza dos punteros, cuyo recorrido es O(n), pero necesita ordenar previamente los productos con .sort(), que tienen un costo habitual de O(n log n). por eso su complejidad temporal total es O(n log n) y su complejidad espacial es O(n).
+

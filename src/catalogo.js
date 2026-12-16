@@ -45,3 +45,4 @@ console.log("Combo de 87.000: ", comboRegaloMap(catalogo, 87000));
 console.log("Comgo de 61.000: ", comboRegaloMap(catalogo, 61000));
 console.log("Sin combinacion: ", comboRegaloMap(catalogo, 4000));
 
+module.exports = catalogo;
