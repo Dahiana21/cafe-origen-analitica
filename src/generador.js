@@ -131,6 +131,7 @@ module.exports = {
     primeraVenta
 };
 
+if(require. main === module){
 const ventasPrueba = generarVentas(10);
 
 console.log("Ventas generadas: ");
@@ -196,3 +197,4 @@ console.log("Producto estrella por ciudad: ", resultado)
 
 const ventas = require("./datos")
 console.log("Primer cliente unico: ", analitica.primerCliente(ventas));
+}

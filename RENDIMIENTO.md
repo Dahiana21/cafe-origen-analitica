@@ -81,6 +81,28 @@ El análisis permite comprender cómo cambia el rendimiento de las funciones cua
 
 | `totalCiudadUnaPasada` | Calcula el total vendido en una ciudad utilizando un solo ciclo for. | O(n) | O(1) | Recorre todas las ventas una sola vez, compara las ciudades normalizadas y acumula los valores sin crear arreglos adicionales. | 10.000 iteraciones con 10.000 ventas. |
 
+
+| `clientesRecurrentesSet` | Identifica clientes recurrentes utilizando Set. | O(n) | O(n) | Recorre las ventas una vez y utiliza Set para guardar clientes vistos y recurrentes. | n recorridos de ventas. |
+
+| `clientesRecurrentesMap` | Identifica clientes recurrentes contando compras con Map. | O(n) | O(n) | Cuenta las compras por cliente y después identifica los que compraron más de una vez. | Hasta dos recorridos lineales. |
+
+| `comprasPorCliente` | Cuenta las compras realizadas por cada cliente. | O(n) | O(n) | Recorre las ventas y utiliza Map para guardar la cantidad de compras de cada cliente. | n recorridos de ventas. |
+
+| `comboRegalo` | Busca dos productos cuya suma sea igual al presupuesto. | O(n²) | O(1) | Utiliza dos ciclos for anidados para comparar parejas de productos. | Hasta n(n-1)/2 parejas. |
+
+| `comboRegaloMap` | Busca dos productos que sumen el presupuesto utilizando Map. | O(n) | O(n) | Recorre el catálogo una vez y consulta si existe el precio complementario. | Hasta n productos revisados. |
+
+| `productoEstrellaPorCiudad` | Identifica el producto más frecuente de cada ciudad. | O(n) | O(n) | Utiliza Map para contar las apariciones de cada producto por ciudad. | n ventas recorridas y revisión de los grupos. |
+
+| `primerClienteUnico` | Encuentra el primer cliente que compró una sola vez. | O(n) | O(n) | Utiliza Map para contar compras y un segundo recorrido para identificar al primer cliente único. | Hasta 2n visitas. |
+
+| `mejorSemanaBruta` | Encuentra los k días consecutivos con mayores ventas. | O(n × k) | O(1) | Utiliza dos ciclos for para sumar cada ventana de k días. | Hasta (n-k+1) × k sumas. |
+
+| `mejorSemana` | Encuentra la mejor semana utilizando ventana deslizante. | O(n) | O(1) | Suma la primera ventana y después actualiza el total restando el valor que sale y sumando el que entra. | n días recorridos. |
+
+| `parMasCercano` | Encuentra dos productos cuya suma sea la mayor posible sin superar el presupuesto. | O(n log n) | O(n) | Copia y ordena el catálogo con sort() y después lo recorre utilizando dos punteros. | Copia de n productos, ordenamiento y recorrido lineal. |
+
+
 ## Pruebas de rendimiento de clientesRecurrentes
 Se realizaron pruebas utilizando console.time() y
 console.timeEnd() para medir el tiempo de ejecución
@@ -309,4 +331,13 @@ Por ejemplo:
 
 ### Idea de mejora
 Se propone utilizar un Set, una estructura de datos que permite almacenar valores unicos y consultar rapidamente si un elemento ya existe.
+
+## Comparacion de rendimiento del reporte v0.1 y v1.0
+Se midio el tiempo total de ejecucion:
+
+### Resultados obtenidos
+
+| Versión | 10.000 ventas | 100.000 ventas |
+|---|---:|---:|
+| v1.0 | 79,975 ms | 242,85 ms |
 

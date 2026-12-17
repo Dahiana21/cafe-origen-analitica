@@ -1,11 +1,24 @@
-const ventas = require ("./datos");
+console.time("Tiempo total del reporte")
+const datos = require ("./datos");
 const analitica = require ("./analitica");
+const {generarVentas} = require ("./generador");
+const ventanaDeslizante = require ("./ventanaDeslizante");
+const catalogo = require ("./catalogo");
+let ventas = datos;
+const cantidad = Number(process.argv[2]);
+if(process.argv[2] !== undefined){
+   if (!Number.isInteger(cantidad) || cantidad <= 0){
+    console.log("Debes ingresar una cantidad valida de ventas");
+    process.exit(1);
+   }
 
+   ventas = generarVentas(cantidad);
+}
 console.log("*****************************");
 console.log(" SECCION 1 - Resumen general ");
 console.log("*****************************");
-console.log("Se tienen 12 ventas, creamos los indicadores con ciclos, normalizamos ciudades y productos.");
-console.log("agergamos versiones con métodos y funciones para agrupar y ordenar, ahora veamos los resultados.");
+console.log("Se tienen", ventas.length, "ventas para analizar");
+console.log("Agregamos versiones con métodos y funciones para agrupar y ordenar, ahora veamos los resultados.");
 console.log("\n")
 console.log("RESULTADOS ");
 console.log("Cantidad de ventas: ",ventas.length);
@@ -40,7 +53,7 @@ const ventasDelDia = analitica.ventasDelDia(ventas, fecha);
 if (ventasDelDia.length === 0){
     console.log("No hubo ventas ese día", fecha);
 } else {
-    console.log("Ventas de la fecha", fecha, ":", ventasDelDia);
+    console.log("Cantidad de ventas de la fecha", fecha, ":", ventasDelDia.length);
 }
 console.log("\n")
 console.log("*********************");
@@ -57,6 +70,27 @@ const ventasSinVentas = analitica.ventasDelDia(ventas,"2026-09-07");
 console.log("Promedio del día sin ventas:", analitica.ticketPromedio(ventasSinVentas));
 console.log("\n")
 console.log("**********************************");
-console.log(" SECCION 6 - Usuarios Recurrentes ");
+console.log(" SECCION 7 - Usuarios Recurrentes ");
 console.log("**********************************");
-console.log ("Los clientes recurrentes son: ", analitica.clientesRecurrentes(ventas));
+console.log ("Los clientes recurrentes son: ", analitica.clientesRecurrentesSet(ventas).length);
+console.log("\n")
+console.log("******************************************");
+console.log(" SECCION 8 - Producto estrella por ciudad ");
+console.log("******************************************");
+console.log("Los productos estrella por ciudad son: ", analitica.productoEstrellaPorCiudad(ventas));
+console.log("\n")
+console.log("**************************************");
+console.log(" SECCION 9 - Combo de regalo sugerido ");
+console.log("**************************************");
+console.log("El combo de regalo sugerido es: ", catalogo.comboRegaloMap(catalogo.catalogo,87000));
+console.log("\n")
+console.log("********************************");
+console.log(" SECCION 10 - Cliente para cupon ");
+console.log("********************************");
+console.log("El cliente para cupon es: ", analitica.primerCliente(ventas));
+console.log("\n")
+console.log("**************************************");
+console.log(" SECCION 11 - Mejor semana ");
+console.log("**************************************");
+console.log("La mejor semana es: ", ventanaDeslizante.mejorSemana(ventanaDeslizante.ventasDiarias, 7 ));
+console.timeEnd("Tiempo total del reporte");

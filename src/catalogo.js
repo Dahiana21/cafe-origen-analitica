@@ -21,7 +21,7 @@ function comboRegalo (catalogo, valor){
     return null;
 }
 
-console.log(comboRegalo(catalogo, 87000));
+//console.log(comboRegalo(catalogo, 87000));
 
 function comboRegaloMap (catalogo, valor){
     const preciosVistos = new Map();
@@ -39,10 +39,11 @@ function comboRegaloMap (catalogo, valor){
     return null;
 }
 
-console.log("Combo regalo con map: ", comboRegalo(catalogo, 87000));
+//console.log("Combo regalo con map: ", comboRegalo(catalogo, 87000));
 
-console.log("Combo de 87.000: ", comboRegaloMap(catalogo, 87000));
-console.log("Comgo de 61.000: ", comboRegaloMap(catalogo, 61000));
-console.log("Sin combinacion: ", comboRegaloMap(catalogo, 4000));
+//console.log("Combo de 87.000: ", comboRegaloMap(catalogo, 87000));
+//console.log("Comgo de 61.000: ", comboRegaloMap(catalogo, 61000));
+//console.log("Sin combinacion: ", comboRegaloMap(catalogo, 4000));
 
-module.exports = catalogo;
+module.exports = {catalogo,
+                comboRegaloMap};
